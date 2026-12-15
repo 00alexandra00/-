@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Новогодняя песня</title>
+<style>
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1a2a;color:#f3f7fb;margin:0;display:flex;justify-content:center;align-items:center;min-height:100vh}
+  .card{background:linear-gradient(160deg,#1b2f47,#102036);border:1px solid #2c425e;border-radius:18px;padding:34px 28px;max-width:420px;width:92%;text-align:center;box-shadow:0 18px 46px rgba(0,0,0,.45)}
+  h1{font-size:22px;margin:0 0 6px;letter-spacing:.3px}
+  .sub{color:#9fb3c8;font-size:14px;margin:0 0 22px}
+  .song{font-size:20px;font-weight:600;margin:14px 0 16px;min-height:30px;line-height:1.35}
+  a.btn{display:inline-block;background:#e94560;color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:11px;font-size:16px}
+  a.btn:hover{background:#ff5a7a}
+  .again{margin-top:18px;font-size:14px;color:#9fb3c8}
+  .again button{background:#23405e;color:#fff;border:0;padding:10px 18px;border-radius:10px;font-size:14px;cursor:pointer}
+  .again button:hover{background:#2f5480}
+  .hint{color:#7d93a8;font-size:12px;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>🎄 Новогодняя песня</h1>
+  <p class="sub">Случайный трек к празднику</p>
+  <div class="song" id="song">Выбираем…</div>
+  <a class="btn" id="listen" href="#" target="_blank" rel="noopener">Слушать</a>
+  <div class="again"><button id="next">Другая песня</button></div>
+  <div class="hint">Обнови страницу — и песня сменится сама</div>
+</div>
+<script>
+(function(){
+  var songs = [
+    {title: "В лесу родилась ёлочка", url: "https://music.yandex.ru/search?text=В%20лесу%20родилась%20ёлочка"},
+    {title: "Happy New Year — ABBA", url: "https://music.yandex.ru/search?text=Happy%20New%20Year%20ABBA"},
+    {title: "Last Christmas — Wham!", url: "https://music.yandex.ru/search?text=Last%20Christmas%20Wham"},
+    {title: "Jingle Bells", url: "https://music.yandex.ru/search?text=Jingle%20Bells"},
+    {title: "All I Want for Christmas Is You — Mariah Carey", url: "https://music.yandex.ru/search?text=All%20I%20Want%20for%20Christmas%20Is%20You"},
+    {title: "Пять минут — Людмила Гурченко", url: "https://music.yandex.ru/search?text=Пять%20минут%20Гурченко"},
+    {title: "Синий иней (Синяя песня)", url: "https://music.yandex.ru/search?text=Синий%20иней"},
+    {title: "Новогодняя — Дискотека Авария", url: "https://music.yandex.ru/search?text=Новогодняя%20Дискотека%20Авария"},
+    {title: "Тёмная ночь", url: "https://music.yandex.ru/search?text=Тёмная%20ночь"},
+    {title: "Зима — Эдуард Хиль", url: "https://music.yandex.ru/search?text=Зима%20Эдуард%20Хиль"},
+    {title: "It's the Most Wonderful Time of the Year — Andy Williams", url: "https://music.yandex.ru/search?text=It's%20the%20Most%20Wonderful%20Time%20of%20the%20Year"},
+    {title: "Santa Claus Is Coming to Town", url: "https://music.yandex.ru/search?text=Santa%20Claus%20Is%20Coming%20to%20Town"},
+    {title: "Let It Snow! Let It Snow! Let It Snow!", url: "https://music.yandex.ru/search?text=Let%20It%20Snow"},
+    {title: "Песня о медведях (из к/ф «Кавказская пленница»)", url: "https://music.yandex.ru/search?text=Песня%20о%20медведях%20Кавказская%20пленница"},
+    {title: "Три белых коня", url: "https://music.yandex.ru/search?text=Три%20белых%20коня"}
+  ];
+
+  function pick(){
+    var i = Math.floor(Math.random() * songs.length);
+    var s = songs[i];
+    document.getElementById("song").textContent = s.title;
+    var btn = document.getElementById("listen");
+    btn.href = s.url;
+  }
+
+  pick();
+  document.getElementById("next").addEventListener("click", pick);
+})();
+</script>
+</body>
+</html>
